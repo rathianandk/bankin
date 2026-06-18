@@ -1,0 +1,20 @@
+Level 2
+-------
+
+The database should support displaying data based on filters. Introduce an operation to support printing some fields of a record.
+
+* `scan(key)` — should return a string representing the fields of a record associated with key. The returned string should be in the following format "<field1>(<value1>), <field2&g[...]
+* `scan_by_prefix(key, prefix)` — should return a string representing some fields of a record associated with key. Specifically, only fields that start with prefix should be included. The returne[...]
+
+### Examples
+
+The example below shows how these operations should work:
+
+| Queries | Explanations |
+| --- | --- |
+| `set("A", "BC", "E")` | returns ""; database state: `{"A": {"BC": "E"}}` |
+| `set("A", "BD", "F")` | returns ""; database state: `{"A": {"BC": "E", "BD": "F"}}` |
+| `set("A", "C", "G")` | returns ""; database state: `{"A": {"BC": "E", "BD": "F", "C": "G"}}` |
+| `scan_by_prefix("A", "B")` | returns "BC(E), BD(F)" |
+| `scan("A")` | returns "BC(E), BD(F), C(G)" |
+| `scan_by_prefix("B", "B")` | returns "" |
